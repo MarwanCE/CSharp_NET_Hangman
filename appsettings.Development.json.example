@@ -1,0 +1,5 @@
+{
+  "ConnectionStrings": {
+    "HangmanDb": "Server=localhost\\SQLEXPRESS;Database=HangmanDb;Trusted_Connection=True;TrustServerCertificate=True;"
+  }
+}
