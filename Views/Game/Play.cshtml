@@ -1,0 +1,35 @@
+@model GameState
+@{
+    bool won = HangmanEngine.IsWon(Model);
+    bool lost = HangmanEngine.IsLost(Model);
+}
+
+<svg width="200" height="220" stroke="black" stroke-width="4" fill="none">
+    <path d="M20 210 H120 M50 210 V10 H140 V40" />
+    @if (Model.WrongGuesses >= 1) { <circle cx="140" cy="60" r="20" /> }
+    @if (Model.WrongGuesses >= 2) { <line x1="140" y1="80" x2="140" y2="140" /> }
+    @if (Model.WrongGuesses >= 3) { <line x1="140" y1="95" x2="110" y2="120" /> }
+    @if (Model.WrongGuesses >= 4) { <line x1="140" y1="95" x2="170" y2="120" /> }
+    @if (Model.WrongGuesses >= 5) { <line x1="140" y1="140" x2="115" y2="180" /> }
+    @if (Model.WrongGuesses >= 6) { <line x1="140" y1="140" x2="165" y2="180" /> }
+</svg>
+
+<h2>
+    @foreach (char c in Model.Word)
+    {
+        <span>@(Model.GuessedLetters.Contains(c) ? c : '_') </span>
+    }
+</h2>
+
+<form asp-action="Guess" method="post">
+    @for (char c = 'A'; c <= 'Z'; c++)
+    {
+        bool used = Model.GuessedLetters.Contains(c);
+        string color = !used ? "" : Model.Word.Contains(c) ? "good" : "bad";
+        <button name="letter" value="@c" class="@color" disabled="@(used || won || lost)">@c</button>
+    }
+</form>
+
+@if (won) { <p>You won!</p> }
+@if (lost) { <p>You lost. The word was @Model.Word.</p> }
+<a asp-controller="Home" asp-action="Index">New game</a>

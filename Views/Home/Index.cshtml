@@ -1,0 +1,19 @@
+@model List<string>
+
+<h1>Hangman</h1>
+<p>@TempData["Message"]</p>
+
+<form asp-controller="Game" asp-action="Start" method="post">
+    <select name="category">
+        @foreach (var c in Model)
+        {
+            <option>@c</option>
+        }
+    </select>
+    <select name="difficulty">
+        <option value="1">Easy</option>
+        <option value="2">Medium</option>
+        <option value="3">Hard</option>
+    </select>
+    <button>Play</button>
+</form>

@@ -1,0 +1,4 @@
+body { font-family: sans-serif; text-align: center; margin: 40px; }
+button, select { font-size: 18px; padding: 8px 12px; margin: 3px; }
+.good { background: #b7e4b0; }
+.bad { background: #f4b4b4; }
