@@ -30,6 +30,14 @@
     }
 </form>
 
-@if (won) { <p>You won!</p> }
+@if (won)
+{
+    <p>You won!</p>
+    <form asp-action="Start" method="post">
+        <input type="hidden" name="category" value="@Model.Category" />
+        <input type="hidden" name="difficulty" value="@Model.Difficulty" />
+        <button autofocus>Next word</button>
+    </form>
+}
 @if (lost) { <p>You lost. The word was @Model.Word.</p> }
 <a asp-controller="Home" asp-action="Index">New game</a>

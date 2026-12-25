@@ -25,7 +25,13 @@ public class GameController : Controller
             return RedirectToAction("Index", "Home");
         }
 
-        Save(new GameState { WordId = word.Id, Word = word.Text.ToUpper() });
+        Save(new GameState
+        {
+            WordId = word.Id,
+            Word = word.Text.ToUpper(),
+            Category = category,
+            Difficulty = difficulty
+        });
         return RedirectToAction("Play");
     }
 

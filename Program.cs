@@ -5,7 +5,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllersWithViews();
 builder.Services.AddDistributedMemoryCache();
 builder.Services.AddSession();
-builder.Services.AddScoped<IWordRepository, MockWordRepository>();
+builder.Services.AddScoped<IWordRepository, GameRepository>();
 
 var app = builder.Build();
 

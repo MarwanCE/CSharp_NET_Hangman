@@ -16,7 +16,9 @@ public class MockWordRepository : IWordRepository
 
         if (category == "Animals")
         {
-            word = new Word { Id = 1, Category = "Animals", Text = "CAT", Difficulty = difficulty };
+            string[] words = { "CAT", "DOG", "LION", "BEAR" };
+            string text = words[Random.Shared.Next(words.Length)];
+            word = new Word { Id = 1, Category = "Animals", Text = text, Difficulty = difficulty };
         }
 
         return Task.FromResult(word);
